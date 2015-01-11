@@ -95,7 +95,7 @@ for (int i = 0; i < n; i++) {
     AdaBoost forest = new AdaBoost(weather.attributes(), trainx, trainy, 200, 4);
     if (y[loocv.test[i]] != forest.predict(x[loocv.test[i]]))
         error++;
-    }
+}
             
-    System.out.println("Decision Tree error = " + error);
+System.out.println("Decision Tree error = " + error);
 ```
