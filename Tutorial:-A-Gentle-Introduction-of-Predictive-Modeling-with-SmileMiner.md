@@ -22,4 +22,61 @@ AttributeDataset usps = parser.parse("USPS Train", this.getClass().getResourceAs
 where the setResponseIndex also take an extra parameter about the attribute of response variable. Because this is a classification problem, we set it a NominalAttribute with name "class". In case of regression, we should use NumericAttribute instead.
 
 ## Train The Model
-TO CONTINUE
+SmileMiner implements a variety of classification and regression algorithms. In what follows, we train a support vector machine (SVM) on the USPS zip code handwriting dataset. The SVM employs a Gaussian kernel and one-to-one strategy as this is a multi-class problem. Different from LibSVM or other popular SVM library, SmileMiner implements an online learning algorithm for training SVM. The method learn trains the SVM with the given dataset for one epoch. The caller may call this method multiple times to obtain better accuracy although one epoch is usually sufficient. Note that after calling learn, we need to call the finish method, which processes support vectors until converge. As it is an online algorithm, the user may update the model anytime by calling learn even after calling the finish method. In the example, we show another way of learning by working on single sample. As shown in the example, we simply call the predict method on a testing sample. Both learn and predict methods are generic for all classification and regression algorithms. 
+```java
+DelimitedTextParser parser = new DelimitedTextParser();
+parser.setResponseIndex(new NominalAttribute("class"), 0);
+try {
+    AttributeDataset train = parser.parse("USPS Train", this.getClass().getResourceAsStream("/smile/data/usps/zip.train"));
+    AttributeDataset test = parser.parse("USPS Test", this.getClass().getResourceAsStream("/smile/data/usps/zip.test"));
+
+    double[][] x = train.toArray(new double[train.size()][]);
+    int[] y = train.toArray(new int[train.size()]);
+    double[][] testx = test.toArray(new double[test.size()][]);
+    int[] testy = test.toArray(new int[test.size()]);
+            
+    SVM<double[]> svm = new SVM<double[]>(new GaussianKernel(8.0), 5.0, Math.max(y)+1, SVM.Multiclass.ONE_VS_ONE);
+    svm.learn(x, y);
+    svm.finish();
+            
+    int error = 0;
+    for (int i = 0; i < testx.length; i++) {
+        if (svm.predict(testx[i]) != testy[i]) {
+            error++;
+        }
+    }
+
+    System.out.format("USPS error rate = %.2f%%\n", 100.0 * error / testx.length);
+            
+    System.out.println("USPS one more epoch...");
+    for (int i = 0; i < x.length; i++) {
+        int j = Math.randomInt(x.length);
+        svm.learn(x[j], y[j]);
+    }
+            
+    svm.finish();
+
+    error = 0;
+    for (int i = 0; i < testx.length; i++) {
+        if (svm.predict(testx[i]) != testy[i]) {
+            error++;
+        }
+    }
+    System.out.format("USPS error rate = %.2f%%\n", 100.0 * error / testx.length);
+} catch (Exception ex) {
+    System.err.println(ex);
+}
+```
+As aforementioned, tree base methods need the type information of attributes. In the next example, we train an AdaBoost model on the weather dataset.
+```java
+ArffParser arffParser = new ArffParser();
+arffParser.setResponseIndex(4);
+AttributeDataset weather = arffParser.parse(this.getClass().getResourceAsStream("/smile/data/weka/weather.nominal.arff"));
+double[][] x = weather.toArray(new double[weather.size()][]);
+int[] y = weather.toArray(new int[weather.size()]);
+
+AdaBoost forest = new AdaBoost(weather.attributes(), x, y, 200, 4);
+```
+In the example, we set the number of trees as 200 and the maximum number of leaf nodes in the trees as 4, which works as a regularization control.
+## Model Validation
+In the example of USPS, we have both train and test datasets. However, we frequently have only a single dataset for building model. For model validation and selection (determining the hyper-parameters), SmileMiner provide LOOCV (leave-one-out cross validation), cross validation, and bootstrap in the package smile.validation. Besides, the package also has various measures to evaluate classification, regression, and clustering. For example, we have accuracy, fallout, FDR, F-measure (F1 score or F-score), precision, recall, sensitivity, specificity for classification; absolute deviation, MSE, RMSE, RSS for regression; rand index, adjust rand index for clustering.
