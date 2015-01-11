@@ -99,3 +99,13 @@ for (int i = 0; i < n; i++) {
             
 System.out.println("Decision Tree error = " + error);
 ```
+
+## Use The Trained Model
+All classifiers in SmileMiner implements the following interface.
+```java
+public interface Classifier<T> {
+    public int predict(T x);
+    public int predict(T x, double[] posteriori);
+}
+```
+To use the trained model, we can apply the method predict on a new sample. Besides just returning class label, many methods (e.g. neural networks) can also output the posteriori probabilities of each class. 
