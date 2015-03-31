@@ -9,4 +9,4 @@ SmileMiner is a comprehensive Java library of various state-of-art machine learn
 
 ## Tutorials
 * [Introduction to SMILE](http://github.com/haifengl/smile/wiki/Tutorial:-A-Gentle-Introduction-to-SmileMiner)
-* [A Great Tutorial of Machine Learning with SMILE](http://github.com/Xyclade/MachineLearning)
+* [A Great Tutorial of Machine Learning with SMILE](http://xyclade.github.io/MachineLearning/)
