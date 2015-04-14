@@ -5,6 +5,7 @@ SmileMiner is a comprehensive Java library of various state-of-art machine learn
 * **SmileData** Parsers for arff, libsvm, delimited text, sparse matrix, microarray gene expression data.
 * **SmileGraph** Graph algorithms on adjacency list and matrix.
 * **SmileInterpolation** One and two dimensional interpolation.
+* **SmileNLP** Natural Language Processing.
 * **SmilePlot** Swing-based data visualization library.
 
 ## Tutorials
