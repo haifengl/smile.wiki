@@ -7,8 +7,4 @@ Smile is a comprehensive JVM library of various state-of-art machine learning al
 - **Interpolation** One and two dimensional interpolation.
 - **NLP** Natural Language Processing.
 - **Plot** Data visualization library.
-- **CAS** Computer algebra system.
-- **JSON** JSON processing library.
-
-## Tutorials
-- [Introduction to Smile](http://github.com/haifengl/smile/wiki/Tutorial:-A-Gentle-Introduction-to-Smile)
+- **JSON** JSON processing librar
