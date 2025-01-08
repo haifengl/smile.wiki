@@ -1,3 +1,16 @@
+## Commercial License Usage
+OEMs (Original Equipment Manufacturers), ISVs (Independent Software
+Vendors), VARs (Value Added Resellers) and other distributors that
+combine and distribute commercially licensed software with SMILE
+must enter into a commercial license agreement with SMILE.AI, LLC.
+
+The commercial SMILE license gives you the full rights to create
+and distribute software on your own terms without any open source
+license obligations. With the commercial license you also have
+access to the official SMILE Support and close strategic relationship
+with SMILE.AI, LLC to make sure your development goals are met.
+To acquire a commercial license, please contact smile.sales@outlook.com.
+
 ## How should I cite Smile?
 Please cite Smile in your publications if it helps your research. Here is an example BibTeX entry:
 ```
