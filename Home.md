@@ -19,11 +19,11 @@ SMILE software, student/academic purposes, hobby projects,
 internal research projects without external distribution,
 or other projects where all GPL obligations can be met.
 
-## How should I cite Smile?
-Please cite Smile in your publications if it helps your research. Here is an example BibTeX entry:
+## How should I cite SMILE?
+Please cite SMILE in your publications if it helps your research. Here is an example BibTeX entry:
 ```
     @misc{Li2014Smile,
-      title={Smile},
+      title={SMILE},
       author={Haifeng Li},
       year={2014},
       howpublished={\url{https://haifengl.github.io}},
@@ -32,7 +32,7 @@ Please cite Smile in your publications if it helps your research. Here is an exa
 
 ## Headless Plot
 In case that your environment does not have a display, or you need to generate and save a lot of plots
-without showing them on the screen, you may run Smile in headless model.
+without showing them on the screen, you may run SMILE in headless model.
 
 ```bash
     bin/jshell.sh -R-Djava.awt.headless=true
