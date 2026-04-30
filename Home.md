@@ -23,7 +23,7 @@ or other projects where all GPL obligations can be met.
 Please cite SMILE in your publications if it helps your research. Here is an example BibTeX entry:
 ```
     @misc{Li2014Smile,
-      title={SMILE},
+      title={SMILE: Statistical Machine Intelligence and Learning Engine},
       author={Haifeng Li},
       year={2014},
       howpublished={\url{https://haifengl.github.io}},
